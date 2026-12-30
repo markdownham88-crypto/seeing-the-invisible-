@@ -2564,7 +2564,8 @@ function highlightToc(id){
   if(sc && $('#tocPanel').classList.contains('active')){
     var ar=a.getBoundingClientRect(), sr=sc.getBoundingClientRect();
     if(ar.top<sr.top+40 || ar.bottom>sr.bottom-40){
-      a.scrollIntoView({block:'center'});
+      /* move only the sidebar: scrollIntoView here cancels the page's own scroll */
+      sc.scrollTop += (ar.top+ar.height/2)-(sr.top+sr.height/2);
     }
   }
 }
@@ -2845,7 +2846,7 @@ function init(){
   metaEl.querySelector('.mprev').addEventListener('click', function(){stepMatch(-1);});
   document.addEventListener('keydown', onKey);
   // open initial hash target highlight
-  if(location.hash){ var el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(function(){el.scrollIntoView();},60); }
+  if(location.hash){ var el=document.getElementById(location.hash.slice(1)); if(el) setTimeout(function(){el.scrollIntoView({behavior:'instant',block:'start'});},60); }
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
 else init();
